@@ -908,10 +908,10 @@
       <div class="container page-hero__inner">
         <span class="eyebrow">Our Network</span>
         <h1>Local service. National platform.</h1>
-        <p class="lead">FirstCall is a multi-region platform with <span data-fc-count="branches">28</span> branches across <span data-fc-count="states">13</span> states &mdash; each branch with local roots, all connected by one national support platform.</p>
+        <p class="lead">FirstCall is a multi-region platform with <span data-fc-count="branches">29</span> branches across <span data-fc-count="states">13</span> states &mdash; each branch with local roots, all connected by one national support platform.</p>
         <div class="page-hero__stats">
           <div class="page-hero__stat">
-            <div class="page-hero__stat-num" data-fc-count="branches">28</div>
+            <div class="page-hero__stat-num" data-fc-count="branches">29</div>
             <div class="page-hero__stat-label">Branches</div>
           </div>
           <div class="page-hero__stat">
@@ -1049,7 +1049,7 @@
         <section class="state-group" data-state-group="TX">
           <h3 class="state-group__heading">
             <span>Texas</span>
-            <span class="state-group__count">3 locations</span>
+            <span class="state-group__count">4 locations</span>
           </h3>
           <div class="directory__grid">
 
@@ -1069,6 +1069,12 @@
             <h3 class="loc-card__brand"><a class="loc-card__link" href="https://www.aircomfort.ac/" rel="noopener">Air Comfort Group</a></h3>
             <p class="loc-card__addr">625 North Main Street, Beaumont, TX 77701</p>
             <span class="loc-card__cta">Visit aircomfort.ac</span>
+          </article>
+          <article class="loc-card" data-state="TX" data-loc="mechtrend solutions fort worth tx texas 3010 se loop 820, fort worth, tx 76140">
+            <span class="loc-card__location">Fort Worth, TX</span>
+            <h3 class="loc-card__brand"><a class="loc-card__link" href="https://www.mechtrend.com/" rel="noopener">MechTrend Solutions</a></h3>
+            <p class="loc-card__addr">3010 SE Loop 820, Fort Worth, TX 76140</p>
+            <span class="loc-card__cta">Visit mechtrend.com</span>
           </article>
           </div>
         </section>
@@ -1189,7 +1195,7 @@
         <section class="state-group" data-state-group="NJ">
           <h3 class="state-group__heading">
             <span>New Jersey</span>
-            <span class="state-group__count">2 locations</span>
+            <span class="state-group__count">3 locations</span>
           </h3>
           <div class="directory__grid">
           <article class="loc-card" data-state="NJ" data-loc="statewide conditioning south amboy nj new jersey 6200 main street, south amboy, nj 08879">
@@ -1203,6 +1209,12 @@
             <h3 class="loc-card__brand"><a class="loc-card__link" href="https://absautomation.com/" rel="noopener">Automated Building Solutions (ABS)</a></h3>
             <p class="loc-card__addr">PO Box 3186, South Amboy, NJ 08879</p>
             <span class="loc-card__cta">Visit absautomation.com</span>
+          </article>
+          <article class="loc-card" data-state="NJ" data-live-date="2026-12-07" data-loc="concept national carlstadt nj new jersey 80 kero road, carlstadt, nj 07072">
+            <span class="loc-card__location">Carlstadt, NJ</span>
+            <h3 class="loc-card__brand"><a class="loc-card__link" href="tel:+12014380080">Concept National</a></h3>
+            <p class="loc-card__addr">80 Kero Road, Carlstadt, NJ 07072</p>
+            <span class="loc-card__cta">Call (201) 438-0080</span>
           </article>
           </div>
         </section>
@@ -1388,6 +1400,27 @@
         update();
       }
 
+      /* ---------- Scheduled branches ---------- */
+      // Cards with data-live-date stay hidden until that date (see
+      // assets/js/locations-data.js). Removes them, then re-syncs each
+      // state group's "N locations" label with the cards left on the page.
+      function removeScheduledCards() {
+        var isLive = window.fcIsLive || function () { return true; };
+        var pending = document.querySelectorAll("[data-directory-grid] .loc-card[data-live-date]");
+        for (var i = 0; i < pending.length; i++) {
+          if (!isLive(pending[i].getAttribute("data-live-date"))) {
+            pending[i].parentNode.removeChild(pending[i]);
+          }
+        }
+        var groups = document.querySelectorAll("[data-directory-grid] .state-group");
+        for (var j = 0; j < groups.length; j++) {
+          var n = groups[j].querySelectorAll(".loc-card").length;
+          var label = groups[j].querySelector(".state-group__count");
+          if (label) label.textContent = n + (n === 1 ? " location" : " locations");
+          if (n === 0) groups[j].parentNode.removeChild(groups[j]);
+        }
+      }
+
       /* ---------- Directory filter ---------- */
       function initDirectoryFilter() {
         var input = document.querySelector("[data-filter-input]");
@@ -1556,12 +1589,14 @@
         document.addEventListener("DOMContentLoaded", function () {
           initMobileNav();
           initHeaderScroll();
+          removeScheduledCards();
           initDirectoryFilter();
           initMap();
         });
       } else {
         initMobileNav();
         initHeaderScroll();
+        removeScheduledCards();
         initDirectoryFilter();
         initMap();
       }

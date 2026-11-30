@@ -16,6 +16,38 @@
  */
 window.NEWS_DATA = [
   {
+    id: "2026-12-07-concept-national",
+    date: "December 7, 2026",
+    isoDate: "2026-12-07",
+    category: "acquisition",
+    categoryLabel: "Partnership",
+    headline: "FirstCall Partners with Concept National to Strengthen Retail Facility Services",
+    summary: "FirstCall has partnered with Concept National, a New Jersey and Long Island–based provider of HVAC, mechanical, and store maintenance services supporting retail customers nationwide.",
+    body: [
+      "FirstCall Group (\"FirstCall\") has partnered with Concept National, a New Jersey and Long Island–based provider of HVAC, mechanical, and store maintenance services supporting retail customers nationwide. The partnership brings additional service expertise to FirstCall's growing network and creates opportunities to support the team's continued growth.",
+      "“After years of building Concept National, partnering with FirstCall Group seemed like a perfect fit,” said Charles Garizio, President of Concept National. “Their national reach and infrastructure let us scale services we could not have delivered on our own, and most importantly, it gives our people room to grow as the business continues to expand.”",
+      "“Charles Garizio and the Concept National team built their business the way the best ones get built, by answering the call around the clock and keeping their customers up and running,” said Evan Eachus, CEO and Founder of FirstCall Group. “Their self-performing HVAC and mechanical service across New Jersey and the New York metro is a natural complement to the significant presence FirstCall has already established in the region. We are proud to welcome Concept National to the FirstCall team and excited about what we will build together.”",
+      "About Concept National",
+      "Founded in 2013, Concept National provides retail facility maintenance services, including HVAC service, heating, refrigeration, and maintenance contracts. With locations in New Jersey and Long Island, the company supports stores across the United States."
+    ]
+  },
+  {
+    id: "2026-11-30-mechtrend-solutions",
+    date: "November 30, 2026",
+    isoDate: "2026-11-30",
+    category: "acquisition",
+    categoryLabel: "Partnership",
+    headline: "FirstCall Partners with MechTrend Solutions to Strengthen Building Automation Capabilities",
+    summary: "FirstCall has partnered with MechTrend Solutions, a Fort Worth–area building automation services provider supporting commercial and institutional customers across the United States.",
+    body: [
+      "FirstCall Group (\"FirstCall\") has partnered with MechTrend Solutions, a Texas-based building automation services provider supporting customers across the United States. The partnership adds technical expertise to FirstCall's growing network and creates opportunities to help customers manage their facilities more effectively.",
+      "“This is not simply about becoming part of a larger organization. It is about having the right partner to help us become a better organization,” said Wes Moore, President of MechTrend Solutions. “I am excited about what lies ahead. I believe FirstCall provides us with an opportunity to take care of our people better, serve our customers better, and create opportunities for growth that will benefit everyone involved.”",
+      "“Wes Moore and the MechTrend team have spent nearly twenty years earning the trust of customers in Texas and well beyond it, with a controls team built to deploy wherever the work is. That capability is exactly what our customers are asking for, and it strengthens the building automation offering across the entire FirstCall network,” said Evan Eachus, CEO and Founder of FirstCall Group. “We are proud to welcome MechTrend to the FirstCall team and look forward to building the next chapter together.”",
+      "About MechTrend Solutions",
+      "Based in the Fort Worth area, MechTrend Solutions provides building automation services focused on facility management and energy efficiency. The company offers system installation, integration, remote diagnostics, and onsite support for commercial and institutional customers."
+    ]
+  },
+  {
     id: "2026-10-07-air-comfort-group",
     date: "October 7, 2026",
     isoDate: "2026-10-07",

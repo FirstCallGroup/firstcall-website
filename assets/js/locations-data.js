@@ -278,5 +278,41 @@ window.FC_LOCATIONS = [
     "phone": "(409) 833-5665",
     "lat": 30.0879,
     "lng": -94.0999
+  },
+  {
+    "brand": "MechTrend Solutions",
+    "city": "Fort Worth",
+    "state": "TX",
+    "addr": "3010 SE Loop 820, Fort Worth, TX 76140",
+    "url": "https://www.mechtrend.com/",
+    "phone": "(817) 477-1217",
+    "lat": 32.6615,
+    "lng": -97.2853
+  },
+  {
+    "brand": "Concept National",
+    "city": "Carlstadt",
+    "state": "NJ",
+    "addr": "80 Kero Road, Carlstadt, NJ 07072",
+    "url": null,
+    "phone": "(201) 438-0080",
+    "lat": 40.8279,
+    "lng": -74.0589,
+    "liveDate": "2026-12-07"
   }
 ];
+
+/* Scheduled branches: an entry with "liveDate" (YYYY-MM-DD) stays off the map,
+ * pins and branch/state counts until that date (midnight US Central), matching
+ * the scheduled publishing in news-data.js. Directory cards in locations.html
+ * carry a matching data-live-date attribute and are removed by fcIsLive().
+ * Once a branch is live, its liveDate can be deleted. */
+(function () {
+  var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  window.fcIsLive = function (liveDate) {
+    return !liveDate || liveDate <= today;
+  };
+  window.FC_LOCATIONS = window.FC_LOCATIONS.filter(function (b) {
+    return window.fcIsLive(b.liveDate);
+  });
+})();
